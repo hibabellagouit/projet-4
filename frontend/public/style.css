@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+  background: #f5f5f5;
+  color: #222;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+h1 { margin: 0; font-size: 1.4rem; }
+.panel {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+input, button {
+  margin: 0.25rem 0.25rem 0.25rem 0;
+  padding: 0.4rem 0.6rem;
+}
+button { cursor: pointer; }
+.hidden { display: none !important; }
+.error { color: #c00; font-size: 0.9rem; }
+ul { padding-left: 1.2rem; }
+li { margin: 0.3rem 0; }
+li button { font-size: 0.85rem; }
+#repo-list li { cursor: pointer; color: #06c; }
+#repo-list li:hover { text-decoration: underline; }

@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:16-alpine
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gitmini}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gitmini}
+      POSTGRES_DB: ${POSTGRES_DB:-gitmini}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U gitmini']
+      interval: 3s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    ports:
+      - '3000:3000'
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-gitmini}:${POSTGRES_PASSWORD:-gitmini}@db:5432/${POSTGRES_DB:-gitmini}
+      SESSION_SECRET: ${SESSION_SECRET:-dev-secret-change-me}
+      API_PORT: 3000
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        API_URL: http://localhost:3000
+    ports:
+      - '8080:80'
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

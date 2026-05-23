@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini-Git</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Mini-Git</h1>
+    <small>Frontend → Backend API</small>
+    <span id="user-info"></span>
+    <button id="btn-logout" class="hidden">Déconnexion</button>
+  </header>
+
+  <main>
+    <section id="auth-section">
+      <h2>Connexion</h2>
+      <input id="username" placeholder="Utilisateur" />
+      <input id="password" type="password" placeholder="Mot de passe" />
+      <button id="btn-login">Se connecter</button>
+      <button id="btn-register">Créer un compte</button>
+      <p id="auth-error" class="error"></p>
+    </section>
+
+    <section id="app-section" class="hidden">
+      <div class="panel">
+        <h2>Nouveau dépôt</h2>
+        <input id="repo-name" placeholder="nom-du-depot" />
+        <button id="btn-create-repo">Créer</button>
+      </div>
+
+      <div class="panel">
+        <h2>Mes dépôts</h2>
+        <ul id="repo-list"></ul>
+      </div>
+
+      <div id="repo-detail" class="panel hidden">
+        <h2 id="detail-title"></h2>
+        <label>Upload fichier <input type="file" id="file-input" /></label>
+        <button id="btn-upload">Envoyer</button>
+        <h3>Historique</h3>
+        <ul id="history-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
